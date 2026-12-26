@@ -40,6 +40,12 @@ COPY wildfly/configure.cli /tmp/configure.cli
 
 RUN chown jboss:root /tmp/configure.cli
 
+# Maven : requis à l'exécution pour analyser les projets (PMD, SpotBugs)
+COPY --from=build /usr/share/maven /usr/share/maven
+RUN ln -s /usr/share/maven/bin/mvn /usr/local/bin/mvn \
+    && mkdir -p /opt/jboss/.m2 \
+    && chown jboss:root /opt/jboss/.m2
+
 USER jboss
 
 RUN /opt/jboss/wildfly/bin/jboss-cli.sh \
