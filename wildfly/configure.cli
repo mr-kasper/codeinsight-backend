@@ -1,0 +1,7 @@
+embed-server --std-out=echo
+
+/subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver)
+
+/subsystem=datasources/data-source=CodeInsightDS:add(jndi-name=java:/jdbc/CodeInsight,driver-name=postgresql,connection-url="${env.NEON_JDBC_URL:jdbc:postgresql://127.0.0.1:5432/neondb?sslmode=require}",user-name="${env.NEON_DB_USER:placeholder}",password="${env.NEON_DB_PASSWORD:placeholder}",enabled=true,jta=true)
+
+stop-embedded-server

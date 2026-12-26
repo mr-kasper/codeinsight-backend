@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+target/
+codeinsight-frontend/node_modules/
+codeinsight-frontend/.next/
+codeinsight-frontend/out/
+node_modules/
+.idea/
+.vscode/
+*.iml
